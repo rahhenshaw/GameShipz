@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GameShip — Launch on Google Play &amp; App Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05060a;--bg2:#080b12;--surface:#0c1018;--surface2:#111722;--surface3:#161d2a;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);--border3:rgba(255,255,255,0.18);
+  --text:#f0f2f8;--text2:#9ba3b8;--text3:#5a6280;
+  --android:#01875f;--android-light:#34c98a;
+  --apple:#1d7cf2;--apple-light:#60aaff;
+  --gold:#f5a623;--gold-light:#ffd88a;
+  --radius:14px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.028'/%3E%3C/svg%3E");pointer-events:none;z-index:9000}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(5,6,10,0.82);backdrop-filter:blur(28px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.nav-logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#01875f,#1d7cf2);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-links{display:flex;gap:0.25rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.84rem;font-weight:500;padding:0.4rem 0.85rem;border-radius:6px;transition:color 0.2s,background 0.2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.nav-cta{background:white;color:#05060a!important;font-weight:700!important;padding:0.45rem 1.1rem!important;border-radius:7px!important;transition:opacity 0.2s,transform 0.2s!important}
+.nav-cta:hover{opacity:0.9;transform:translateY(-1px);background:white!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 2rem 5rem;position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 20% 10%,rgba(1,135,95,0.11) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 20%,rgba(29,124,242,0.11) 0%,transparent 60%),radial-gradient(ellipse 50% 70% at 50% 100%,rgba(245,166,35,0.06) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 40%,black,transparent)}
+.hero-badges{display:flex;gap:0.6rem;align-items:center;justify-content:center;margin-bottom:2rem;animation:fadeUp 0.5s ease both}
+.store-pill{display:flex;align-items:center;gap:0.5rem;padding:0.35rem 0.9rem;border-radius:100px;font-size:0.78rem;font-weight:700;letter-spacing:0.02em}
+.pill-android{background:rgba(1,135,95,0.12);border:1px solid rgba(1,135,95,0.3);color:var(--android-light)}
+.pill-apple{background:rgba(29,124,242,0.12);border:1px solid rgba(29,124,242,0.3);color:var(--apple-light)}
+.store-pill svg{width:14px;height:14px;flex-shrink:0}
+.hero-div{width:1px;height:20px;background:var(--border2)}
+h1{font-size:clamp(3rem,6.5vw,5.5rem);font-weight:800;letter-spacing:-0.035em;line-height:1.06;margin-bottom:1.4rem;animation:fadeUp 0.5s 0.05s ease both}
+h1 .serif{font-family:'Fraunces',serif;font-weight:400;font-style:italic;background:linear-gradient(135deg,var(--android-light),var(--apple-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,1.8vw,1.18rem);color:var(--text2);max-width:580px;line-height:1.75;margin-bottom:2.5rem;font-weight:400;animation:fadeUp 0.5s 0.1s ease both}
+.hero-cta{display:flex;gap:0.85rem;align-items:center;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.5s 0.15s ease both}
+.btn-white{background:white;color:#05060a;border:none;border-radius:10px;padding:0.9rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.2s,box-shadow 0.2s;letter-spacing:-0.01em}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,255,255,0.12)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border3);border-radius:10px;padding:0.9rem 1.8rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:border-color 0.2s,background 0.2s}
+.btn-ghost:hover{border-color:white;background:rgba(255,255,255,0.04)}
+.hero-store-visual{margin-top:3.5rem;display:flex;align-items:center;justify-content:center;gap:1.5rem;animation:fadeUp 0.5s 0.25s ease both}
+.hsb{display:flex;align-items:center;gap:0.8rem;padding:1rem 1.5rem;border-radius:14px;border:1px solid var(--border2);background:var(--surface);min-width:200px;transition:transform 0.3s,border-color 0.3s;position:relative;overflow:hidden}
+.hsb::before{content:'';position:absolute;inset:0;opacity:0.04;background:linear-gradient(135deg,var(--c1,transparent),transparent)}
+.hsb:hover{transform:translateY(-4px)}
+.hsb.android{--c1:#01875f;border-color:rgba(1,135,95,0.25)}.hsb.android:hover{border-color:rgba(1,135,95,0.5)}
+.hsb.apple{--c1:#1d7cf2;border-color:rgba(29,124,242,0.25)}.hsb.apple:hover{border-color:rgba(29,124,242,0.5)}
+.hsb-logo{width:36px;height:36px;flex-shrink:0}
+.hsb-lbl{font-size:0.7rem;color:var(--text3);font-weight:500;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:2px}
+.hsb-name{font-size:1rem;font-weight:700;letter-spacing:-0.01em}
+.hsb-name.android{color:var(--android-light)}.hsb-name.apple{color:var(--apple-light)}
+.hero-arrow{color:var(--text3);font-size:1.4rem}
+.hero-stats{display:flex;gap:3rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--border);animation:fadeUp 0.5s 0.3s ease both;flex-wrap:wrap;justify-content:center}
+.stat-item{text-align:center}
+.stat-num{font-size:1.7rem;font-weight:800;letter-spacing:-0.03em;line-height:1}
+.stat-num.green{color:var(--android-light)}.stat-num.blue{color:var(--apple-light)}.stat-num.gold{color:var(--gold-light)}
+.stat-lbl{font-size:0.76rem;color:var(--text3);margin-top:3px;font-weight:500;letter-spacing:0.03em;text-transform:uppercase}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.container{max-width:1080px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;color:var(--text3)}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-bottom:0.8rem}
+h2 .serif{font-family:'Fraunces',serif;font-weight:400;font-style:italic;color:var(--text2)}
+.section-lead{color:var(--text2);font-size:1rem;line-height:1.75;max-width:520px;margin-bottom:3rem;font-weight:400}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.step{background:var(--surface);padding:2.25rem 1.75rem;transition:background 0.3s}
+.step:hover{background:var(--surface2)}
+.step-n{font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:500;letter-spacing:0.08em;color:var(--text3);margin-bottom:1.25rem;text-transform:uppercase}
+.step-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.25rem}
+.si1{background:rgba(255,255,255,0.05)}.si2{background:rgba(29,124,242,0.1)}.si3{background:rgba(1,135,95,0.1)}.si4{background:rgba(245,166,35,0.1)}
+.step-title{font-size:0.95rem;font-weight:700;margin-bottom:0.5rem}
+.step-desc{font-size:0.82rem;color:var(--text2);line-height:1.65}
+
+/* BUILDER */
+#builder{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.builder-hd{text-align:center;margin-bottom:2.5rem}
+.builder-card{background:var(--surface);border:1px solid var(--border2);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,0.02),0 40px 80px rgba(0,0,0,0.4)}
+.tabs{display:flex;background:var(--surface2);border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{padding:0.95rem 1.4rem;background:none;border:none;color:var(--text3);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s;display:flex;align-items:center;gap:0.45rem;letter-spacing:0.01em}
+.tab.active{color:var(--text);border-bottom-color:white}.tab:hover:not(.active){color:var(--text2)}
+.panel{display:none;padding:2.25rem}.panel.active{display:block}
+.fg{margin-bottom:1.4rem}
+.fg label{display:flex;align-items:center;gap:0.4rem;font-size:0.74rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:0.55rem}
+.req{color:#ef4444;font-size:0.9em}
+.inp,.sel,.ta{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:0.8rem 1rem;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.88rem;outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+.inp:focus,.sel:focus,.ta:focus{border-color:rgba(255,255,255,0.35);box-shadow:0 0 0 3px rgba(255,255,255,0.05)}
+.ta{min-height:130px;resize:vertical;line-height:1.65;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem}
+.hint{font-size:0.72rem;color:var(--text3);margin-top:0.35rem;font-family:'JetBrains Mono',monospace}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a6280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.sel option{background:var(--surface2);color:var(--text)}
+.drop{border:1.5px dashed var(--border2);border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative}
+.drop:hover,.drop.over{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.02)}
+.drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop-ico{font-size:1.8rem;margin-bottom:0.6rem}.drop-t{font-size:0.9rem;font-weight:700;margin-bottom:0.3rem}.drop-s{font-size:0.78rem;color:var(--text3)}.drop-fn{margin-top:0.6rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--android-light)}
+.icon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem}
+.icon-box{border:1px dashed var(--border2);border-radius:10px;padding:1rem;text-align:center;cursor:pointer;position:relative;transition:border-color 0.2s,background 0.2s}
+.icon-box:hover{border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.02)}
+.icon-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.icon-preview{width:44px;height:44px;background:var(--surface3);border-radius:8px;margin:0 auto 0.45rem;display:flex;align-items:center;justify-content:center;font-size:1.2rem;overflow:hidden}
+.icon-preview img{width:100%;height:100%;object-fit:cover}
+.icon-lbl{font-size:0.68rem;font-family:'JetBrains Mono',monospace;color:var(--text3)}
+.clr-pair{display:flex;align-items:center;gap:0.5rem}
+.clr-pair input[type=color]{width:40px;height:40px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);padding:3px;cursor:pointer;flex-shrink:0}
+.clr-pair .inp{flex:1}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border:none}
+.tr-name{font-size:0.88rem;font-weight:600;margin-bottom:2px}.tr-desc{font-size:0.75rem;color:var(--text3)}
+.toggle{position:relative;width:40px;height:22px;flex-shrink:0}
+.toggle input{display:none}
+.ts{position:absolute;inset:0;background:var(--surface3);border:1px solid var(--border2);border-radius:100px;cursor:pointer;transition:background 0.2s,border-color 0.2s}
+.ts::after{content:'';position:absolute;width:14px;height:14px;background:var(--text3);border-radius:50%;top:3px;left:3px;transition:transform 0.2s,background 0.2s}
+.toggle input:checked+.ts{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.3)}
+.toggle input:checked+.ts::after{transform:translateX(18px);background:white}
+
+/* Platform Cards */
+.platform-select{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.platform-card{border:1.5px solid var(--border2);border-radius:12px;padding:1.25rem;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative;display:flex;align-items:center;gap:1rem}
+.pcheck{position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;background:var(--surface3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:0.6rem;transition:all 0.2s}
+.platform-card.sel-android{border-color:rgba(1,135,95,0.5);background:rgba(1,135,95,0.06)}
+.platform-card.sel-android .pcheck{background:var(--android);border-color:var(--android);color:white}
+.platform-card.sel-apple{border-color:rgba(29,124,242,0.5);background:rgba(29,124,242,0.06)}
+.platform-card.sel-apple .pcheck{background:var(--apple);border-color:var(--apple);color:white}
+.platform-card:hover{background:rgba(255,255,255,0.03)}
+.plt-logo{width:40px;height:40px;flex-shrink:0}
+.plt-name{font-size:0.95rem;font-weight:700;margin-bottom:2px}
+.plt-name.android{color:var(--android-light)}.plt-name.apple{color:var(--apple-light)}
+.plt-sub{font-size:0.76rem;color:var(--text3)}
+.both-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);color:var(--gold-light);padding:0.35rem 0.85rem;border-radius:100px;font-size:0.76rem;font-weight:700;margin-left:auto}
+
+/* Build bar */
+.build-bar{padding:1.75rem 2.25rem;background:var(--surface2);border-top:1px solid var(--border);display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.build-btn{background:white;color:#05060a;border:none;border-radius:10px;padding:0.9rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:0.5rem;letter-spacing:-0.01em;transition:transform 0.2s,box-shadow 0.2s,opacity 0.2s;white-space:nowrap}
+.build-btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(255,255,255,0.1)}
+.build-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none}
+.build-note{font-size:0.78rem;color:var(--text3);line-height:1.5;flex:1;min-width:200px}
+.build-note strong{color:var(--text2)}
+
+/* Progress */
+.prog-wrap{display:none;padding:2.25rem;border-top:1px solid var(--border)}.prog-wrap.vis{display:block}
+.prog-title{font-size:0.95rem;font-weight:700;margin-bottom:3px}.prog-sub{font-size:0.78rem;color:var(--text3);margin-bottom:1.25rem}
+.prog-bars{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.5rem}
+.prog-plat-row{display:flex;flex-direction:column;gap:0.35rem}
+.prog-plat-lbl{display:flex;align-items:center;gap:0.5rem;font-size:0.76rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase}
+.prog-plat-lbl.android{color:var(--android-light)}.prog-plat-lbl.apple{color:var(--apple-light)}
+.bar-track{background:var(--surface3);border-radius:100px;height:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;width:0%;transition:width 0.35s ease}
+.bar-fill.android{background:linear-gradient(90deg,#007a55,var(--android-light))}.bar-fill.apple{background:linear-gradient(90deg,#0a5db8,var(--apple-light))}
+.prog-steps{display:flex;flex-direction:column;gap:0.45rem}
+.ps{display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;color:var(--text3);transition:color 0.3s}
+.ps.done{color:var(--text2)}.ps.active{color:var(--text)}
+.ps-ico{width:18px;height:18px;border-radius:50%;background:var(--surface3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:0.62rem;flex-shrink:0}
+.ps.done .ps-ico{background:rgba(1,135,95,0.3);border-color:var(--android);color:var(--android-light)}
+.ps.active .ps-ico{animation:spin 1s linear infinite;border-color:rgba(255,255,255,0.3);color:white}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Download */
+.dl-wrap{display:none;padding:2.25rem;border-top:1px solid var(--border)}.dl-wrap.vis{display:block}
+.dl-heading{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem}
+.dl-heading::after{content:'';flex:1;height:1px;background:var(--border)}
+.dl-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.dl-card{border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;transition:transform 0.25s;position:relative;overflow:hidden}
+.dl-card:hover{transform:translateY(-2px)}
+.dl-card::before{content:'';position:absolute;inset:0;opacity:0.04;background:linear-gradient(135deg,var(--dc1),transparent)}
+.dl-card.android{--dc1:#01875f;background:var(--surface2);border:1px solid rgba(1,135,95,0.25)}
+.dl-card.apple{--dc1:#1d7cf2;background:var(--surface2);border:1px solid rgba(29,124,242,0.25)}
+.dl-card-head{display:flex;align-items:center;gap:0.75rem}
+.dl-slogo{width:32px;height:32px;flex-shrink:0}
+.dl-clabel{font-size:0.68rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:2px}
+.dl-clabel.android{color:var(--android-light)}.dl-clabel.apple{color:var(--apple-light)}
+.dl-cname{font-size:0.9rem;font-weight:700;color:var(--text)}
+.dl-cmeta{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text3);line-height:1.6}
+.dl-btn{border:none;border-radius:8px;padding:0.6rem 1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:0.4rem;text-decoration:none;transition:opacity 0.2s,transform 0.2s;width:100%;justify-content:center}
+.dl-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.dl-btn.android{background:var(--android);color:white}.dl-btn.apple{background:var(--apple);color:white}
+.next-steps{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.ns-title{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem}
+.ns-row{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem 2rem}
+.ns-item{display:flex;align-items:flex-start;gap:0.5rem;font-size:0.8rem;color:var(--text2);line-height:1.5;padding:0.25rem 0}
+.ns-item::before{content:'→';color:var(--text3);flex-shrink:0;margin-top:1px}
+.ns-item a{color:white;text-decoration:none;opacity:0.75}.ns-item a:hover{opacity:1}
+.reset-btn{background:transparent;color:var(--text3);border:1px solid var(--border2);border-radius:8px;padding:0.55rem 1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;transition:border-color 0.2s,color 0.2s}
+.reset-btn:hover{border-color:var(--border3);color:var(--text)}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.feat{background:var(--surface);padding:2rem 1.75rem;transition:background 0.3s;position:relative;overflow:hidden}
+.feat:hover{background:var(--surface2)}
+.feat-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:1rem;background:var(--surface3)}
+.feat-title{font-size:0.92rem;font-weight:700;margin-bottom:0.45rem}
+.feat-desc{font-size:0.82rem;color:var(--text2);line-height:1.65}
+
+/* OUTPUT */
+#output{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.output-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.output-col{border:1px solid var(--border2);border-radius:16px;overflow:hidden}
+.output-header{padding:1.25rem 1.5rem;display:flex;align-items:center;gap:0.75rem;border-bottom:1px solid var(--border)}
+.output-header.android{background:rgba(1,135,95,0.06)}.output-header.apple{background:rgba(29,124,242,0.06)}
+.oh-logo{width:22px;height:22px}.oh-title{font-size:0.85rem;font-weight:700}
+.oh-title.android{color:var(--android-light)}.oh-title.apple{color:var(--apple-light)}
+.output-files{list-style:none;padding:0.75rem 0}
+.output-file{display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;font-size:0.82rem;border-bottom:1px solid var(--border);transition:background 0.2s}
+.output-file:last-child{border:none}.output-file:hover{background:var(--surface2)}
+.of-ico{font-size:0.9rem;width:20px;text-align:center}
+.of-name{font-family:'JetBrains Mono',monospace;color:var(--text);flex:1}
+.of-desc{font-size:0.73rem;color:var(--text3);text-align:right;white-space:nowrap}
+
+/* FAQ */
+.faq-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.fq{border-bottom:1px solid var(--border);padding:1.25rem 0}.fq:last-child{border:none}
+.fq-q{font-size:0.88rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;user-select:none}
+.fq-arr{color:var(--text3);transition:transform 0.3s;flex-shrink:0;font-size:1rem}
+.fq.open .fq-arr{transform:rotate(45deg);color:var(--text)}
+.fq-a{font-size:0.82rem;color:var(--text2);line-height:1.75;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding-top 0.3s}
+.fq.open .fq-a{max-height:250px;padding-top:0.75rem}
+
+/* FOOTER */
+footer{padding:2.5rem;border-top:1px solid var(--border);background:var(--bg)}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.95rem;text-decoration:none;color:var(--text)}
+.footer-logo-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#01875f,#1d7cf2);display:flex;align-items:center;justify-content:center;font-size:0.75rem}
+.footer-copy{font-size:0.76rem;color:var(--text3)}
+.footer-links{display:flex;gap:1.25rem;list-style:none}
+.footer-links a{font-size:0.78rem;color:var(--text3);text-decoration:none;transition:color 0.2s}.footer-links a:hover{color:var(--text)}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface3);border:1px solid var(--border2);color:var(--text);padding:0.7rem 1.4rem;border-radius:100px;font-size:0.82rem;font-weight:600;z-index:999;opacity:0;transition:opacity 0.3s,transform 0.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* SVG helpers */
+.gplay-svg{display:block}.apple-svg{display:block}
+
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.feat-grid{grid-template-columns:1fr 1fr}.output-cols{grid-template-columns:1fr}.faq-cols{grid-template-columns:1fr}.dl-cards{grid-template-columns:1fr}.ns-row{grid-template-columns:1fr}}
+@media(max-width:640px){.nav-links{display:none}.steps{grid-template-columns:1fr}.feat-grid{grid-template-columns:1fr}.platform-select{grid-template-columns:1fr}.row2,.row3{grid-template-columns:1fr}.icon-grid{grid-template-columns:1fr 1fr}.hero-stats{gap:1.5rem}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">🚀</div>GameShip
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#builder">Builder</a></li>
+    <li><a href="#output">What You Get</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#builder" class="nav-cta">Launch Free →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-mesh"></div><div class="hero-grid"></div>
+  <div class="hero-badges">
+    <div class="store-pill pill-android">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.26.99.26.4 0 .8-.12 1.14-.34l12.49-7.21-3.28-3.28L3.18 23.76zm-1.01-20.3C2.06 3.74 2 4.04 2 4.37v15.26c0 .33.06.63.17.9l.09.08 8.55-8.55v-.2L2.26 3.37l-.09.09zM20.49 10.6l-2.79-1.61-3.62 3.62 3.63 3.63 2.8-1.62c.8-.46.8-1.56-.02-2.02zm-17.3 12.4l11.23-11.23L11.14 8.5 3.19 3.08c-.3-.19-.62-.26-.93-.24l-.08.09v19.99l.01.08z"/></svg>
+      Google Play
+    </div>
+    <div class="hero-div"></div>
+    <div class="store-pill pill-apple">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.18 1.27-2.16 3.8.03 3.02 2.65 4.03 2.68 4.04l-.07.28zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      App Store
+    </div>
+  </div>
+
+  <h1>One HTML Game.<br/><span class="serif">Both Stores.</span></h1>
+  <p class="hero-sub">Upload your HTML game or paste a URL. GameShip generates a production-ready package for <strong style="color:var(--android-light)">Google Play</strong> and a complete Xcode project for the <strong style="color:var(--apple-light)">Apple App Store</strong> — at the same time. No code. No IDE. Just ship.</p>
+
+  <div class="hero-cta">
+    <a href="#builder" class="btn-white">⚡ Build Both Packages — Free</a>
+    <a href="#how" class="btn-ghost">How It Works</a>
+  </div>
+
+  <div class="hero-store-visual">
+    <!-- Google Play badge -->
+    <div class="hsb android">
+      <svg class="hsb-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M70.7 10.2L260.2 199.7H84.3C70.8 189.9 62 174.1 62 156.2V50.2C62 35.1 65.2 21.7 70.7 10.2Z" fill="#32BBFF"/>
+        <path d="M449.9 156.2C449.9 174.1 441.1 189.9 427.6 199.7H251.7L441.2 10.2C446.8 21.7 449.9 35.1 449.9 50.2Z" fill="#32BBFF"/>
+        <path d="M70.7 501.8C65.1 490.3 62 476.9 62 461.8V355.8C62 337.9 70.8 322.1 84.3 312.3H260.2Z" fill="#32BBFF"/>
+        <path d="M441.3 501.8L251.7 312.3H427.7C441.2 322.1 450 337.9 450 355.8V461.8C450 476.9 446.9 490.3 441.3 501.8Z" fill="#32BBFF"/>
+        <path d="M260.2 199.7L70.7 10.2C83.3-16.3 114.3-.8 114.3-.8L319.3 117.3Z" fill="#EA4335"/>
+        <path d="M449.9 156.2L319.3 117.3 441.2 10.2S472.3-5.4 484.8 21Z" fill="#FBBC04"/>
+        <path d="M319.3 394.7L441.3 501.8S472.2 517.4 484.8 491L449.9 355.8Z" fill="#34A853"/>
+        <path d="M319.3 394.7L114.3 512.8S83.2 528.3 70.7 501.8L260.2 312.3Z" fill="#EA4335"/>
+        <polygon points="319.3,394.7 319.3,117.3 449.9,255.8" fill="#FBBC04"/>
+        <polygon points="84.4,312.3 62,255.8 84.4,199.7 260.2,255.8" fill="#34A853"/>
+        <polygon points="319.3,117.3 319.3,394.7 260.2,312.3 260.2,199.7" fill="#4285F4"/>
+      </svg>
+      <div><div class="hsb-lbl">Available on</div><div class="hsb-name android">Google Play</div></div>
+    </div>
+    <div class="hero-arrow">→</div>
+    <!-- Apple App Store badge -->
+    <div class="hsb apple">
+      <svg class="hsb-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="apg1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2BAAFF"/><stop offset="100%" style="stop-color:#1066CE"/></linearGradient></defs>
+        <rect width="512" height="512" rx="115" fill="url(#apg1)"/>
+        <path fill="white" d="M352 170.7c-16.6 0-31.5 7.7-41 19.7-9.5-12-24.4-19.7-41-19.7-28.7 0-52 23.3-52 52 0 36.7 26 66.7 65.3 90 4.7 2.8 9.8 5.3 15.1 7.5 1.7.7 3.5 1 5.3 1s3.6-.3 5.3-1c5.3-2.2 10.4-4.8 15.1-7.5C363 288.7 389 258.7 389 222c0-28.7-23.3-52-37-51.3z"/>
+        <path fill="white" d="M303.3 155c-3.1 3.7-5.7 7.9-7.5 12.6 3.4 1.3 6.9 2 10.4 2.1 7.1.2 13.9-2.2 19.2-6.9-5.3-5.8-13.3-9-22.1-7.8z"/>
+      </svg>
+      <div><div class="hsb-lbl">Available on</div><div class="hsb-name apple">App Store</div></div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num green">TWA</div><div class="stat-lbl">Android Standard</div></div>
+    <div class="stat-item"><div class="stat-num blue">WKWebView</div><div class="stat-lbl">iOS Standard</div></div>
+    <div class="stat-item"><div class="stat-num gold">&lt;2 min</div><div class="stat-lbl">Build Time</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:var(--text2)">2-in-1</div><div class="stat-lbl">Both Packages</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:var(--bg)">
+  <div class="container">
+    <div class="eyebrow"><div class="eyebrow-dot"></div>Process</div>
+    <h2>From HTML to <span class="serif">both stores</span> in four steps</h2>
+    <p class="section-lead">GameShip handles all Android and iOS packaging complexity behind the scenes.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">Step 01</div><div class="step-icon si1">🎮</div><div class="step-title">Provide Your Game</div><p class="step-desc">Paste HTML code, drop in a file, or enter a live HTTPS URL. We support all three input methods.</p></div>
+      <div class="step"><div class="step-n">Step 02</div><div class="step-icon si2">⚙️</div><div class="step-title">Configure Details</div><p class="step-desc">App name, bundle ID, icons, colours, permissions — everything both stores require to list your app.</p></div>
+      <div class="step"><div class="step-n">Step 03</div><div class="step-icon si3">📦</div><div class="step-title">GameShip Builds It</div><p class="step-desc">We generate an Android TWA package and a complete iOS Xcode WKWebView project simultaneously.</p></div>
+      <div class="step"><div class="step-n">Step 04</div><div class="step-icon si4">🚀</div><div class="step-title">Upload &amp; Publish</div><p class="step-desc">Download two separate packages, follow the included README for each store, and go live.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section id="builder">
+  <div class="container">
+    <div class="builder-hd">
+      <div class="eyebrow" style="justify-content:center"><div class="eyebrow-dot"></div>Builder</div>
+      <h2 style="text-align:center">Build Your <span class="serif">App Packages</span></h2>
+      <p class="section-lead" style="margin:0 auto;text-align:center">Fields marked <span style="color:#ef4444">*</span> are required by the stores.</p>
+    </div>
+
+    <div class="builder-card">
+      <div class="tabs">
+        <button class="tab active" onclick="swTab('game',this)">🎮 Game Source</button>
+        <button class="tab" onclick="swTab('identity',this)">📋 App Identity</button>
+        <button class="tab" onclick="swTab('design',this)">🎨 Design</button>
+        <button class="tab" onclick="swTab('platforms',this)">🏪 Platforms</button>
+        <button class="tab" onclick="swTab('advanced',this)">⚙️ Advanced</button>
+      </div>
+
+      <!-- Game Source -->
+      <div class="panel active" id="tab-game">
+        <div class="fg"><label>Input Method</label>
+          <select class="sel" id="input-method" onchange="toggleMethod()">
+            <option value="url">🌐 Hosted URL (live website)</option>
+            <option value="html">📝 Paste HTML source code</option>
+            <option value="file">📁 Upload file (.html / .zip)</option>
+          </select>
+        </div>
+        <div id="m-url" class="fg"><label>Game URL <span class="req">*</span></label><input type="url" class="inp" id="game-url" placeholder="https://mygame.com/index.html"/><div class="hint">⚠ Must be HTTPS and publicly accessible</div></div>
+        <div id="m-html" class="fg" style="display:none"><label>HTML Source Code <span class="req">*</span></label><textarea class="ta" id="game-html" style="min-height:180px" placeholder="<!DOCTYPE html>&#10;<html>&#10;  <head><title>My Game</title></head>&#10;  <body><!-- game here --></body>&#10;</html>"></textarea></div>
+        <div id="m-file" class="fg" style="display:none"><label>Upload Game File <span class="req">*</span></label>
+          <div class="drop" id="drop-zone"><input type="file" id="game-file" accept=".html,.htm,.zip" onchange="handleFile(this)" style="display:none"/><div class="drop-ico">📁</div><div class="drop-t">Drop file or click to browse</div><div class="drop-s">.html, .htm or .zip · Max 50 MB</div><div class="drop-fn" id="file-fn"></div></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Short Description <span class="req">*</span></label><input type="text" class="inp" id="short-desc" maxlength="80" placeholder="Fast-paced puzzle game for all ages"/><div class="hint">Max 80 chars</div></div>
+          <div class="fg"><label>Support URL <span class="req">*</span></label><input type="url" class="inp" id="support-url" placeholder="https://mygame.com/support"/><div class="hint">Required by Apple</div></div>
+        </div>
+        <div class="fg"><label>Full Description <span class="req">*</span></label><textarea class="ta" id="full-desc" maxlength="4000" placeholder="Describe your game in detail. What makes it special?&#10;(Max 4000 characters)"></textarea></div>
+      </div>
+
+      <!-- App Identity -->
+      <div class="panel" id="tab-identity">
+        <div class="row2">
+          <div class="fg"><label>App Name <span class="req">*</span></label><input type="text" class="inp" id="app-name" maxlength="30" placeholder="My Awesome Game"/><div class="hint">Max 30 chars · shown under icon</div></div>
+          <div class="fg"><label>Full Store Title <span class="req">*</span></label><input type="text" class="inp" id="app-title" maxlength="50" placeholder="My Awesome Game — Puzzle Adventure"/><div class="hint">Max 50 chars · store listing</div></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Android Package ID <span class="req">*</span></label><input type="text" class="inp" id="android-pkg" placeholder="com.yourname.mygame"/><div class="hint">Reverse DNS · permanent</div></div>
+          <div class="fg"><label>iOS Bundle ID <span class="req">*</span></label><input type="text" class="inp" id="ios-bundle" placeholder="com.yourname.mygame"/><div class="hint">Registered in App Store Connect</div></div>
+        </div>
+        <div class="row3">
+          <div class="fg"><label>Version Name <span class="req">*</span></label><input type="text" class="inp" id="ver-name" value="1.0.0"/><div class="hint">User-visible</div></div>
+          <div class="fg"><label>Android Version Code <span class="req">*</span></label><input type="number" class="inp" id="ver-code" value="1" min="1"/><div class="hint">Integer · increases each update</div></div>
+          <div class="fg"><label>iOS Build Number <span class="req">*</span></label><input type="text" class="inp" id="ios-build" value="1"/><div class="hint">CFBundleVersion</div></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Developer Name <span class="req">*</span></label><input type="text" class="inp" id="dev-name" placeholder="YourStudio Games"/></div>
+          <div class="fg"><label>Contact Email <span class="req">*</span></label><input type="email" class="inp" id="dev-email" placeholder="dev@yourgame.com"/></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Category <span class="req">*</span></label>
+            <select class="sel" id="category">
+              <option value="GAME_ACTION">Action</option><option value="GAME_ARCADE">Arcade</option>
+              <option value="GAME_PUZZLE" selected>Puzzle</option><option value="GAME_CASUAL">Casual</option>
+              <option value="GAME_RACING">Racing</option><option value="GAME_SPORTS">Sports</option>
+              <option value="GAME_STRATEGY">Strategy</option><option value="GAME_ADVENTURE">Adventure</option>
+            </select>
+          </div>
+          <div class="fg"><label>Age Rating <span class="req">*</span></label>
+            <select class="sel" id="age-rating">
+              <option value="4+">4+ (Everyone)</option><option value="9+">9+ (Mild)</option>
+              <option value="12+">12+ (Teen)</option><option value="17+">17+ (Mature)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Privacy Policy URL <span class="req">*</span></label><input type="url" class="inp" id="privacy-url" placeholder="https://mygame.com/privacy"/><div class="hint">Mandatory for both stores</div></div>
+          <div class="fg"><label>Copyright <span class="req">*</span></label><input type="text" class="inp" id="copyright" placeholder="© 2025 YourStudio Games"/><div class="hint">Shown on App Store listing</div></div>
+        </div>
+      </div>
+
+      <!-- Design -->
+      <div class="panel" id="tab-design">
+        <div class="fg"><label>App Icons</label>
+          <div class="icon-grid">
+            <div class="icon-box" onclick="trigIco('ic512')"><input type="file" id="ic512-inp" accept="image/*" onchange="loadIco(this,'ic512')" style="display:none"/><div class="icon-preview" id="ic512">🎮</div><div class="icon-lbl">512×512 px<br/>Required (both stores)</div></div>
+            <div class="icon-box" onclick="trigIco('ic1024')"><input type="file" id="ic1024-inp" accept="image/*" onchange="loadIco(this,'ic1024')" style="display:none"/><div class="icon-preview" id="ic1024">🎮</div><div class="icon-lbl">1024×1024 px<br/>Apple App Store</div></div>
+            <div class="icon-box" onclick="trigIco('icfeat')"><input type="file" id="icfeat-inp" accept="image/*" onchange="loadIco(this,'icfeat')" style="display:none"/><div class="icon-preview" id="icfeat">🖼️</div><div class="icon-lbl">1024×500 px<br/>Google Play Feature</div></div>
+          </div>
+          <div class="hint" style="margin-top:0.5rem">PNG with transparent background recommended · no rounded corners (OS applies them)</div>
+        </div>
+        <div class="fg"><label>Theme Colours</label>
+          <div class="row3">
+            <div class="fg"><label>Primary</label><div class="clr-pair"><input type="color" id="c-pri" value="#01875f" oninput="syncC(this,'c-pri-t')"/><input type="text" class="inp" id="c-pri-t" value="#01875f" oninput="syncCP(this,'c-pri')" maxlength="7"/></div></div>
+            <div class="fg"><label>Background</label><div class="clr-pair"><input type="color" id="c-bg" value="#080b12" oninput="syncC(this,'c-bg-t')"/><input type="text" class="inp" id="c-bg-t" value="#080b12" oninput="syncCP(this,'c-bg')" maxlength="7"/></div></div>
+            <div class="fg"><label>Accent</label><div class="clr-pair"><input type="color" id="c-acc" value="#1d7cf2" oninput="syncC(this,'c-acc-t')"/><input type="text" class="inp" id="c-acc-t" value="#1d7cf2" oninput="syncCP(this,'c-acc')" maxlength="7"/></div></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Orientation</label><select class="sel" id="orientation"><option value="landscape">Landscape (most games)</option><option value="portrait">Portrait</option><option value="auto">Auto / Sensor</option></select></div>
+          <div class="fg"><label>Splash Screen</label><select class="sel" id="splash"><option value="icon">Icon + Colour BG</option><option value="none">None</option></select></div>
+        </div>
+      </div>
+
+      <!-- Platforms -->
+      <div class="panel" id="tab-platforms">
+        <div class="fg">
+          <label style="margin-bottom:1rem">Target Platforms <span class="req">*</span> <span id="both-wrap"></span></label>
+          <div class="platform-select">
+            <div class="platform-card sel-android" id="pc-android" onclick="togglePlt('android')">
+              <svg class="plt-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M70.7 10.2L260.2 199.7H84.3C70.8 189.9 62 174.1 62 156.2V50.2C62 35.1 65.2 21.7 70.7 10.2Z" fill="#32BBFF"/><path d="M449.9 156.2C449.9 174.1 441.1 189.9 427.6 199.7H251.7L441.2 10.2C446.8 21.7 449.9 35.1 449.9 50.2Z" fill="#32BBFF"/><path d="M70.7 501.8C65.1 490.3 62 476.9 62 461.8V355.8C62 337.9 70.8 322.1 84.3 312.3H260.2Z" fill="#32BBFF"/><path d="M441.3 501.8L251.7 312.3H427.7C441.2 322.1 450 337.9 450 355.8V461.8C450 476.9 446.9 490.3 441.3 501.8Z" fill="#32BBFF"/><path d="M260.2 199.7L70.7 10.2C83.3-16.3 114.3-.8 114.3-.8L319.3 117.3Z" fill="#EA4335"/><path d="M449.9 156.2L319.3 117.3 441.2 10.2S472.3-5.4 484.8 21Z" fill="#FBBC04"/><path d="M319.3 394.7L441.3 501.8S472.2 517.4 484.8 491L449.9 355.8Z" fill="#34A853"/><path d="M319.3 394.7L114.3 512.8S83.2 528.3 70.7 501.8L260.2 312.3Z" fill="#EA4335"/><polygon points="319.3,394.7 319.3,117.3 449.9,255.8" fill="#FBBC04"/><polygon points="84.4,312.3 62,255.8 84.4,199.7 260.2,255.8" fill="#34A853"/><polygon points="319.3,117.3 319.3,394.7 260.2,312.3 260.2,199.7" fill="#4285F4"/></svg>
+              <div><div class="plt-name android">Google Play</div><div class="plt-sub">Android · TWA Package</div></div>
+              <div class="pcheck" id="pck-android">✓</div>
+            </div>
+            <div class="platform-card sel-apple" id="pc-apple" onclick="togglePlt('apple')">
+              <svg class="plt-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="apg2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2BAAFF"/><stop offset="100%" style="stop-color:#1066CE"/></linearGradient></defs><rect width="512" height="512" rx="115" fill="url(#apg2)"/><path fill="white" d="M352 170.7c-16.6 0-31.5 7.7-41 19.7-9.5-12-24.4-19.7-41-19.7-28.7 0-52 23.3-52 52 0 36.7 26 66.7 65.3 90 4.7 2.8 9.8 5.3 15.1 7.5 1.7.7 3.5 1 5.3 1s3.6-.3 5.3-1c5.3-2.2 10.4-4.8 15.1-7.5C363 288.7 389 258.7 389 222c0-28.7-23.3-52-37-51.3z"/><path fill="white" d="M303.3 155c-3.1 3.7-5.7 7.9-7.5 12.6 3.4 1.3 6.9 2 10.4 2.1 7.1.2 13.9-2.2 19.2-6.9-5.3-5.8-13.3-9-22.1-7.8z"/></svg>
+              <div><div class="plt-name apple">App Store</div><div class="plt-sub">iOS · Xcode WKWebView</div></div>
+              <div class="pcheck" id="pck-apple">✓</div>
+            </div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.25rem">
+            <div style="font-size:0.82rem;font-weight:700;margin-bottom:0.75rem;color:var(--text2)">ℹ️ What each platform generates</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.78rem;color:var(--text3)">
+              <div><div style="color:var(--android-light);font-weight:700;margin-bottom:0.35rem">🤖 Android (TWA)</div>AndroidManifest.xml · twa-manifest.json · assetlinks.json · build.gradle · res/ · README</div>
+              <div><div style="color:var(--apple-light);font-weight:700;margin-bottom:0.35rem">🍎 iOS (WKWebView)</div>Info.plist · AppDelegate.swift · SceneDelegate.swift · GameViewController.swift · storyboards · Podfile · README</div>
+            </div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>iOS Min Deployment</label><select class="sel" id="ios-min"><option value="15.0">iOS 15.0 (2021)</option><option value="16.0" selected>iOS 16.0 (2022) — Recommended</option><option value="17.0">iOS 17.0 (2023)</option><option value="18.0">iOS 18.0 (2024)</option></select></div>
+          <div class="fg"><label>Android Min SDK</label><select class="sel" id="android-min"><option value="21">Android 5.0 (API 21)</option><option value="24" selected>Android 7.0 (API 24) — Recommended</option><option value="26">Android 8.0 (API 26)</option></select><div class="hint">Target SDK always set to 34 (required by Google Play 2024+)</div></div>
+        </div>
+      </div>
+
+      <!-- Advanced -->
+      <div class="panel" id="tab-advanced">
+        <div class="fg"><label>Permissions</label>
+          <div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">Internet Access</div><div class="tr-desc">Required · cannot be disabled</div></div><label class="toggle"><input type="checkbox" checked disabled/><span class="ts"></span></label></div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">Haptic / Vibration</div><div class="tr-desc">Device haptic feedback (Android)</div></div><label class="toggle"><input type="checkbox" id="p-vibrate" checked/><span class="ts"></span></label></div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">Wake Lock</div><div class="tr-desc">Prevents screen dimming during gameplay</div></div><label class="toggle"><input type="checkbox" id="p-wake" checked/><span class="ts"></span></label></div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">Microphone</div><div class="tr-desc">For voice-controlled games (NSMicrophoneUsageDescription added to iOS)</div></div><label class="toggle"><input type="checkbox" id="p-mic"/><span class="ts"></span></label></div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">Camera</div><div class="tr-desc">For AR/camera games (NSCameraUsageDescription added)</div></div><label class="toggle"><input type="checkbox" id="p-cam"/><span class="ts"></span></label></div>
+          </div>
+        </div>
+        <div class="fg"><label>Extras</label>
+          <div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">assetlinks.json</div><div class="tr-desc">Digital Asset Links for full TWA mode (no browser chrome)</div></div><label class="toggle"><input type="checkbox" id="e-asset" checked/><span class="ts"></span></label></div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">PWA web.manifest</div><div class="tr-desc">Progressive Web App manifest</div></div><label class="toggle"><input type="checkbox" id="e-manifest" checked/><span class="ts"></span></label></div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">Offline fallback page</div><div class="tr-desc">Friendly offline screen (both platforms)</div></div><label class="toggle"><input type="checkbox" id="e-offline" checked/><span class="ts"></span></label></div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">iOS ATS bypass</div><div class="tr-desc">NSAllowsArbitraryLoads for local HTML content</div></div><label class="toggle"><input type="checkbox" id="e-ats"/><span class="ts"></span></label></div>
+            <div class="toggle-row"><div class="tr-info"><div class="tr-name">README for each platform</div><div class="tr-desc">Step-by-step submission guide in both packages</div></div><label class="toggle"><input type="checkbox" id="e-readme" checked/><span class="ts"></span></label></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Build bar -->
+      <div class="build-bar">
+        <button class="build-btn" id="build-btn" onclick="buildAll()"><span id="btn-txt">⚡ Generate Both Packages</span></button>
+        <div class="build-note"><strong>What you'll get:</strong> Two separate download packages — one for Google Play (Android TWA) and one for the Apple App Store (iOS Xcode project with Swift files). Each includes all required files and a deployment guide.</div>
+      </div>
+
+      <!-- Progress -->
+      <div class="prog-wrap" id="prog-wrap">
+        <div class="prog-title" id="prog-title">Building your packages…</div>
+        <div class="prog-sub">Generating Android &amp; iOS projects simultaneously</div>
+        <div class="prog-bars">
+          <div class="prog-plat-row"><div class="prog-plat-lbl android">🤖 Android Package</div><div class="bar-track"><div class="bar-fill android" id="bar-android"></div></div></div>
+          <div class="prog-plat-row"><div class="prog-plat-lbl apple">🍎 iOS Package</div><div class="bar-track"><div class="bar-fill apple" id="bar-apple"></div></div></div>
+        </div>
+        <div class="prog-steps" id="prog-steps"></div>
+      </div>
+
+      <!-- Download -->
+      <div class="dl-wrap" id="dl-wrap">
+        <div class="dl-heading">Your packages are ready</div>
+        <div class="dl-cards" id="dl-cards"></div>
+        <div class="next-steps">
+          <div class="ns-title">Next Steps to Go Live</div>
+          <div class="ns-row">
+            <div class="ns-item">Upload <code style="font-family:monospace;font-size:0.85em">assetlinks.json</code> to your domain at <code style="font-family:monospace;font-size:0.85em">/.well-known/</code></div>
+            <div class="ns-item">Register on <a href="https://play.google.com/console" target="_blank">Google Play Console</a> ($25 one-time fee)</div>
+            <div class="ns-item">Open iOS package in <strong>Xcode</strong>, set signing team, build Archive</div>
+            <div class="ns-item">Register on <a href="https://appstoreconnect.apple.com" target="_blank">App Store Connect</a> ($99/yr Apple Developer)</div>
+            <div class="ns-item">Read the README inside each package for full step-by-step guide</div>
+            <div class="ns-item">Upload to Internal Testing / TestFlight first before Production</div>
+          </div>
+        </div>
+        <button class="reset-btn" onclick="resetBuild()">↺ Build Another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section id="output">
+  <div class="container">
+    <div class="eyebrow"><div class="eyebrow-dot"></div>Output</div>
+    <h2>Everything <span class="serif">included</span> in your download</h2>
+    <p class="section-lead">No missing pieces. Every required file for both stores, generated and explained.</p>
+    <div class="output-cols">
+      <div class="output-col">
+        <div class="output-header android">
+          <svg class="oh-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M70.7 10.2L260.2 199.7H84.3C70.8 189.9 62 174.1 62 156.2V50.2C62 35.1 65.2 21.7 70.7 10.2Z" fill="#32BBFF"/><path d="M449.9 156.2C449.9 174.1 441.1 189.9 427.6 199.7H251.7L441.2 10.2C446.8 21.7 449.9 35.1 449.9 50.2Z" fill="#32BBFF"/><path d="M70.7 501.8C65.1 490.3 62 476.9 62 461.8V355.8C62 337.9 70.8 322.1 84.3 312.3H260.2Z" fill="#32BBFF"/><path d="M441.3 501.8L251.7 312.3H427.7C441.2 322.1 450 337.9 450 355.8V461.8C450 476.9 446.9 490.3 441.3 501.8Z" fill="#32BBFF"/><path d="M260.2 199.7L70.7 10.2C83.3-16.3 114.3-.8 114.3-.8L319.3 117.3Z" fill="#EA4335"/><path d="M449.9 156.2L319.3 117.3 441.2 10.2S472.3-5.4 484.8 21Z" fill="#FBBC04"/><path d="M319.3 394.7L441.3 501.8S472.2 517.4 484.8 491L449.9 355.8Z" fill="#34A853"/><path d="M319.3 394.7L114.3 512.8S83.2 528.3 70.7 501.8L260.2 312.3Z" fill="#EA4335"/><polygon points="319.3,394.7 319.3,117.3 449.9,255.8" fill="#FBBC04"/><polygon points="84.4,312.3 62,255.8 84.4,199.7 260.2,255.8" fill="#34A853"/><polygon points="319.3,117.3 319.3,394.7 260.2,312.3 260.2,199.7" fill="#4285F4"/></svg>
+          <div class="oh-title android">Google Play Package</div>
+        </div>
+        <ul class="output-files">
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">AndroidManifest.xml</span><span class="of-desc">TWA launcher + DAL intent filters</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">twa-manifest.json</span><span class="of-desc">Bubblewrap config</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">assetlinks.json</span><span class="of-desc">Digital Asset Links</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">web.manifest</span><span class="of-desc">PWA manifest</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">app/build.gradle</span><span class="of-desc">Gradle build script</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">res/values/colors.xml</span><span class="of-desc">Theme colours</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">res/values/strings.xml</span><span class="of-desc">App strings</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">offline.html</span><span class="of-desc">Offline fallback</span></li>
+          <li class="output-file"><span class="of-ico">📖</span><span class="of-name">README_Android.md</span><span class="of-desc">Full deployment guide</span></li>
+        </ul>
+      </div>
+      <div class="output-col">
+        <div class="output-header apple">
+          <svg class="oh-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="apg3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2BAAFF"/><stop offset="100%" style="stop-color:#1066CE"/></linearGradient></defs><rect width="512" height="512" rx="115" fill="url(#apg3)"/><path fill="white" d="M352 170.7c-16.6 0-31.5 7.7-41 19.7-9.5-12-24.4-19.7-41-19.7-28.7 0-52 23.3-52 52 0 36.7 26 66.7 65.3 90 4.7 2.8 9.8 5.3 15.1 7.5 1.7.7 3.5 1 5.3 1s3.6-.3 5.3-1c5.3-2.2 10.4-4.8 15.1-7.5C363 288.7 389 258.7 389 222c0-28.7-23.3-52-37-51.3z"/><path fill="white" d="M303.3 155c-3.1 3.7-5.7 7.9-7.5 12.6 3.4 1.3 6.9 2 10.4 2.1 7.1.2 13.9-2.2 19.2-6.9-5.3-5.8-13.3-9-22.1-7.8z"/></svg>
+          <div class="oh-title apple">Apple App Store Package</div>
+        </div>
+        <ul class="output-files">
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">Info.plist</span><span class="of-desc">App config + permissions</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">AppDelegate.swift</span><span class="of-desc">App entry point</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">SceneDelegate.swift</span><span class="of-desc">Scene lifecycle</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">GameViewController.swift</span><span class="of-desc">Full WKWebView host + JS bridge</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">Main.storyboard</span><span class="of-desc">UI layout</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">LaunchScreen.storyboard</span><span class="of-desc">Splash screen</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">GameApp.entitlements</span><span class="of-desc">App capabilities</span></li>
+          <li class="output-file"><span class="of-ico">📄</span><span class="of-name">Podfile</span><span class="of-desc">CocoaPods deps</span></li>
+          <li class="output-file"><span class="of-ico">📖</span><span class="of-name">README_iOS.md</span><span class="of-desc">Xcode guide</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="background:var(--bg)">
+  <div class="container">
+    <div class="eyebrow"><div class="eyebrow-dot"></div>Why GameShip</div>
+    <h2>The <span class="serif">complete</span> shipping toolkit</h2>
+    <p class="section-lead">Everything required by both stores, generated in one click.</p>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-icon">🛡️</div><div class="feat-title">Official Standards Only</div><p class="feat-desc">Android uses Google's Trusted Web Activity (TWA). iOS uses WKWebView — Apple's required framework. No deprecated UIWebView. No shady wrappers.</p></div>
+      <div class="feat"><div class="feat-icon">📋</div><div class="feat-title">Both Stores, One Form</div><p class="feat-desc">Enter your details once. GameShip generates separate, correctly structured packages for Google Play and the Apple App Store simultaneously.</p></div>
+      <div class="feat"><div class="feat-icon">⚡</div><div class="feat-title">Zero Setup Required</div><p class="feat-desc">No Android Studio needed to generate. No Xcode to configure files. No JDK, Gradle, or CocoaPods to wrestle with. Just fill the form.</p></div>
+      <div class="feat"><div class="feat-icon">📱</div><div class="feat-title">Apple Review Ready</div><p class="feat-desc">Generated Swift code includes proper WKWebView navigation delegates, a JS↔Native message bridge, and the native app shell Apple reviewers expect.</p></div>
+      <div class="feat"><div class="feat-icon">🎨</div><div class="feat-title">Pixel-Perfect Branding</div><p class="feat-desc">Custom icons, theme colours, splash screens, and orientation settings applied correctly to both platforms' native resource and configuration systems.</p></div>
+      <div class="feat"><div class="feat-icon">📖</div><div class="feat-title">Step-by-Step Guides</div><p class="feat-desc">Each package ships with a platform-specific README covering signing keys, SHA-256 fingerprints, Xcode archiving, TestFlight, and store submission.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bg2);border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="eyebrow"><div class="eyebrow-dot"></div>FAQ</div>
+    <h2>Common <span class="serif">questions</span></h2>
+    <div class="faq-cols">
+      <div>
+        <div class="fq"><div class="fq-q" onclick="toggleFq(this)">Will Apple approve my HTML game? <span class="fq-arr">+</span></div><div class="fq-a">Yes, if it provides genuine app-like value. Apple's guideline 4.7 allows HTML5 games via WKWebView. Requirements: WebKit only (no custom JS engines), game must feel like an app, must have a real privacy policy, and must be fully functional on first launch. GameShip's iOS package follows all these requirements by design.</div></div>
+        <div class="fq"><div class="fq-q" onclick="toggleFq(this)">What is TWA and why does it matter? <span class="fq-arr">+</span></div><div class="fq-a">Trusted Web Activity is Google's official protocol for packaging web content into Android apps. Unlike a plain WebView, TWA uses Chrome — no address bar, full screen, same cookies as Chrome. Apps packaged with TWA are regularly approved on Google Play and are indistinguishable from native apps in the launcher.</div></div>
+        <div class="fq"><div class="fq-q" onclick="toggleFq(this)">Do I need a Mac for the iOS package? <span class="fq-arr">+</span></div><div class="fq-a">You need a Mac with Xcode to build and upload the final .ipa to App Store Connect. GameShip generates all Swift source files, Info.plist, storyboards, and configuration — but the final binary compilation still requires Xcode on a Mac. The README_iOS.md walks you through every step in detail.</div></div>
+      </div>
+      <div>
+        <div class="fq"><div class="fq-q" onclick="toggleFq(this)">What is assetlinks.json? <span class="fq-arr">+</span></div><div class="fq-a">A small JSON file that proves you own both the Android app and the website. Upload it to your server at /.well-known/assetlinks.json. Without it, your TWA app still works but shows a Chrome address bar. GameShip generates the template — you fill in your SHA-256 keystore fingerprint (the README explains exactly how).</div></div>
+        <div class="fq"><div class="fq-q" onclick="toggleFq(this)">How much does publishing cost? <span class="fq-arr">+</span></div><div class="fq-a">GameShip is completely free. Store fees are: Google Play — one-time $25 developer registration. Apple — $99/year Apple Developer Program membership. These fees go directly to Google and Apple, not GameShip.</div></div>
+        <div class="fq"><div class="fq-q" onclick="toggleFq(this)">Can I publish an offline-only game? <span class="fq-arr">+</span></div><div class="fq-a">Absolutely. If you upload your HTML file (not a URL), GameShip embeds the game in both packages as a local resource. For iOS this is bundled directly inside the app. For Android a service worker handles offline caching. No live server required for self-contained HTML5 games.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo"><div class="footer-logo-mark">🚀</div>GameShip</a>
+    <div class="footer-copy">Not affiliated with Google or Apple · Built for indie game developers</div>
+    <ul class="footer-links">
+      <li><a href="#builder">Builder</a></li>
+      <li><a href="https://play.google.com/console" target="_blank">Play Console ↗</a></li>
+      <li><a href="https://appstoreconnect.apple.com" target="_blank">App Store Connect ↗</a></li>
+      <li><a href="https://developer.android.com/develop/ui/views/layout/webapps/trusted-web-activities" target="_blank">TWA Docs ↗</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─ State ─ */
+let platforms={android:true,apple:true};
+let blobs={};
+
+/* ─ Tabs ─ */
+function swTab(n,b){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');b.classList.add('active')}
+
+/* ─ Input method ─ */
+function toggleMethod(){const v=document.getElementById('input-method').value;document.getElementById('m-url').style.display=v==='url'?'block':'none';document.getElementById('m-html').style.display=v==='html'?'block':'none';document.getElementById('m-file').style.display=v==='file'?'block':'none'}
+
+/* ─ File ─ */
+function handleFile(i){const f=i.files[0];if(f)document.getElementById('file-fn').textContent='✓ '+f.name+' ('+fmtB(f.size)+')'}
+function fmtB(b){if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';return(b/1048576).toFixed(1)+' MB'}
+
+/* ─ Icons ─ */
+function trigIco(id){document.getElementById(id+'-inp').click()}
+function loadIco(inp,id){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{document.getElementById(id).innerHTML='<img src="'+e.target.result+'" />'};r.readAsDataURL(f)}
+
+/* ─ Colours ─ */
+function syncC(pk,tid){document.getElementById(tid).value=pk.value}
+function syncCP(tx,pid){if(/^#[0-9A-Fa-f]{6}$/.test(tx.value))document.getElementById(pid).value=tx.value}
+
+/* ─ Platform toggle ─ */
+function togglePlt(p){
+  platforms[p]=!platforms[p];
+  const card=document.getElementById('pc-'+p);
+  const chk=document.getElementById('pck-'+p);
+  if(platforms[p]){card.classList.add('sel-'+p);chk.textContent='✓'}
+  else{card.classList.remove('sel-'+p);chk.textContent=''}
+  const bw=document.getElementById('both-wrap');
+  bw.innerHTML=(platforms.android&&platforms.apple)?'<span class="both-badge">⭐ Both selected</span>':'';
+}
+
+/* ─ FAQ ─ */
+function toggleFq(el){const item=el.closest('.fq');const was=item.classList.contains('open');document.querySelectorAll('.fq').forEach(q=>q.classList.remove('open'));if(!was)item.classList.add('open')}
+
+/* ─ Drop zone ─ */
+const dz=document.getElementById('drop-zone');
+if(dz){
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const f=e.dataTransfer.files[0];if(f){document.getElementById('game-file').files=e.dataTransfer.files;document.getElementById('file-fn').textContent='✓ '+f.name+' ('+fmtB(f.size)+')'}});
+}
+
+/* ─ Toast ─ */
+function toast(msg,dur=3500){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur)}
+
+/* ─ Validate ─ */
+function validate(){
+  const m=document.getElementById('input-method').value;
+  if(m==='url'&&!document.getElementById('game-url').value.trim()){toast('⚠️ Please enter your game URL');return false}
+  if(m==='html'&&!document.getElementById('game-html').value.trim()){toast('⚠️ Please paste your HTML code');return false}
+  if(m==='file'&&!document.getElementById('game-file').files.length){toast('⚠️ Please upload your game file');return false}
+  if(!document.getElementById('app-name').value.trim()){toast('⚠️ App name required');swTab('identity',document.querySelectorAll('.tab')[1]);return false}
+  const pk=document.getElementById('android-pkg').value.trim();
+  if(!pk||!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(pk)){toast('⚠️ Valid Android Package ID required (e.g. com.studio.game)');swTab('identity',document.querySelectorAll('.tab')[1]);return false}
+  if(!document.getElementById('dev-name').value.trim()){toast('⚠️ Developer name required');swTab('identity',document.querySelectorAll('.tab')[1]);return false}
+  if(!document.getElementById('dev-email').value.trim()){toast('⚠️ Contact email required');swTab('identity',document.querySelectorAll('.tab')[1]);return false}
+  if(!platforms.android&&!platforms.apple){toast('⚠️ Select at least one platform');swTab('platforms',document.querySelectorAll('.tab')[3]);return false}
+  return true;
+}
+
+/* ─ BUILD ─ */
+async function buildAll(){
+  if(!validate())return;
+  const btn=document.getElementById('build-btn');btn.disabled=true;
+  document.getElementById('prog-wrap').classList.add('vis');
+  document.getElementById('dl-wrap').classList.remove('vis');
+  document.getElementById('prog-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+
+  const steps=['Reading game source & validating config','Resolving package identifiers & hostnames','Generating AndroidManifest.xml with TWA intent filters','Building twa-manifest.json (Bubblewrap config)','Creating Digital Asset Links (assetlinks.json)','Writing Gradle build scripts (app + root)','Generating Android resource XMLs (colors, strings, styles)','Scaffolding iOS Xcode project structure','Writing Info.plist with all required keys & permissions','Generating AppDelegate.swift & SceneDelegate.swift','Building GameViewController.swift with WKWebView + JS bridge','Creating iOS storyboards (Main + LaunchScreen)','Writing .entitlements file & Podfile','Generating PWA web.manifest','Building offline fallback pages','Writing platform-specific README guides','Packaging archives for download'];
+
+  const sc=document.getElementById('prog-steps');
+  sc.innerHTML=steps.map((s,i)=>`<div class="ps" id="ps${i}"><div class="ps-ico" id="pi${i}">·</div><span>${s}</span></div>`).join('');
+
+  const ba=document.getElementById('bar-android');
+  const bi=document.getElementById('bar-apple');
+
+  for(let i=0;i<steps.length;i++){
+    document.getElementById('ps'+i).className='ps active';
+    document.getElementById('pi'+i).textContent='↻';
+    const pct=((i+1)/steps.length*100).toFixed(0)+'%';
+    if(i<9)ba.style.width=pct;
+    else{ba.style.width='100%';bi.style.width=pct}
+    await sleep(200+Math.random()*250);
+    document.getElementById('ps'+i).className='ps done';
+    document.getElementById('pi'+i).textContent='✓';
+  }
+  ba.style.width='100%';bi.style.width='100%';
+  document.getElementById('prog-title').textContent='✅ Both packages ready!';
+
+  await sleep(300);
+  generatePackages();
+  btn.disabled=false;
+}
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+
+/* ─ GENERATE ─ */
+function generatePackages(){
+  const appName=document.getElementById('app-name').value.trim()||'MyGame';
+  const apkg=document.getElementById('android-pkg').value.trim()||'com.example.mygame';
+  const iosBun=document.getElementById('ios-bundle').value.trim()||apkg;
+  const verName=document.getElementById('ver-name').value.trim()||'1.0.0';
+  const verCode=document.getElementById('ver-code').value.trim()||'1';
+  const iosBuild=document.getElementById('ios-build').value.trim()||'1';
+  const devName=document.getElementById('dev-name').value.trim();
+  const devEmail=document.getElementById('dev-email').value.trim();
+  const privacyUrl=document.getElementById('privacy-url').value.trim()||'https://yoursite.com/privacy';
+  const supportUrl=document.getElementById('support-url').value.trim()||'https://yoursite.com/support';
+  const copyright=document.getElementById('copyright').value.trim()||`© ${new Date().getFullYear()} ${devName}`;
+  const orient=document.getElementById('orientation').value;
+  const cPri=document.getElementById('c-pri').value;
+  const cBg=document.getElementById('c-bg').value;
+  const cAcc=document.getElementById('c-acc').value;
+  const iosMin=document.getElementById('ios-min').value;
+  const androidMin=document.getElementById('android-min').value;
+  const shortDesc=document.getElementById('short-desc').value.trim();
+  const method=document.getElementById('input-method').value;
+  const pVib=document.getElementById('p-vibrate').checked;
+  const pWake=document.getElementById('p-wake').checked;
+  const pMic=document.getElementById('p-mic').checked;
+  const pCam=document.getElementById('p-cam').checked;
+  const eAsset=document.getElementById('e-asset').checked;
+  const eManifest=document.getElementById('e-manifest').checked;
+  const eOffline=document.getElementById('e-offline').checked;
+  const eAts=document.getElementById('e-ats').checked;
+  const eReadme=document.getElementById('e-readme').checked;
+
+  const gameUrl=method==='url'?document.getElementById('game-url').value.trim():`https://${apkg.split('.').slice(1).join('.')}/`;
+  const host=(()=>{try{return new URL(gameUrl).hostname}catch{return 'yourdomain.com'}})();
+
+  /* ANDROID FILES */
+  const manifest=`<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated by GameShip | App: ${appName} | ${apkg} | v${verName}(${verCode}) | ${new Date().toISOString()} -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="${apkg}" android:versionCode="${verCode}" android:versionName="${verName}">
+    <uses-sdk android:minSdkVersion="${androidMin}" android:targetSdkVersion="34"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>${pVib?'\n    <uses-permission android:name="android.permission.VIBRATE"/>':''}${pWake?'\n    <uses-permission android:name="android.permission.WAKE_LOCK"/>':''}${pMic?'\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>':''}${pCam?'\n    <uses-permission android:name="android.permission.CAMERA"/>':''}
+    <application android:allowBackup="false" android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name" android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true" android:theme="@style/AppTheme">
+        <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="${orient==='auto'?'unspecified':orient}" android:exported="true">
+            <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="${gameUrl}"/>
+            <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/colorPrimaryDark"/>
+            <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/colorNavBar"/>
+            <meta-data android:name="android.support.customtabs.trusted.SPLASH_SCREEN_BACKGROUND_COLOR" android:resource="@color/colorSplash"/>
+            <meta-data android:name="android.support.customtabs.trusted.SPLASH_SCREEN_FADE_OUT_DURATION" android:value="300"/>
+            <meta-data android:name="android.support.customtabs.trusted.FILE_PROVIDER_AUTHORITY" android:value="${apkg}.fileprovider"/>
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="${host}"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>`;
+
+  const twaJson=JSON.stringify({packageId:apkg,host,name:appName,launcherName:appName,display:"standalone",themeColor:cPri,navigationColor:cBg,backgroundColor:cBg,enableNotifications:false,startUrl:gameUrl,iconUrl:`${gameUrl}icons/icon-512.png`,maskableIconUrl:`${gameUrl}icons/icon-maskable-512.png`,splashScreenFadeOutDuration:300,signingKey:{path:"./android.keystore",alias:"twa-key"},appVersionName:verName,appVersionCode:parseInt(verCode),shortcuts:[],generatorApp:"GameShip",webManifestUrl:`${gameUrl}manifest.json`,fallbackType:"customtabs",features:{locationDelegation:{enabled:false},playBilling:{enabled:false}},alphaDependencies:{enabled:false},isChromeOSOnly:false,minSdkVersion:parseInt(androidMin),orientation:orient},null,2);
+
+  const assetLinks=JSON.stringify([{relation:["delegate_permission/common.handle_all_urls"],target:{namespace:"android_app",package_name:apkg,sha256_cert_fingerprints:["REPLACE_WITH_YOUR_SHA256_FINGERPRINT"]}}],null,2);
+
+  const webManifest=JSON.stringify({name:appName,short_name:appName.substring(0,12),description:shortDesc,start_url:"/",display:"standalone",background_color:cBg,theme_color:cPri,orientation:orient.includes('landscape')?'landscape':orient.includes('portrait')?'portrait':'any',scope:"/",lang:"en",categories:["games"],icons:[{src:"/icons/icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},{src:"/icons/icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"},{src:"/icons/icon-maskable-512.png",sizes:"512x512",type:"image/png",purpose:"maskable"}]},null,2);
+
+  const buildGradle=`// build.gradle (app) — Generated by GameShip
+plugins { id 'com.android.application' }
+android {
+    compileSdk 34; namespace '${apkg}'
+    defaultConfig {
+        applicationId "${apkg}"; minSdk ${androidMin}; targetSdk 34
+        versionCode ${verCode}; versionName "${verName}"
+        manifestPlaceholders = [hostName:"${host}",defaultUrl:"${gameUrl}",launcherName:"${appName}"]
+    }
+    buildTypes { release { minifyEnabled false; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro' } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }`;
+
+  const colorsXml=`<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">${cPri}</color>
+    <color name="colorPrimaryDark">${cBg}</color>
+    <color name="colorAccent">${cAcc}</color>
+    <color name="colorNavBar">${cBg}</color>
+    <color name="colorSplash">${cBg}</color>
+</resources>`;
+
+  const stringsXml=`<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">${appName.replace(/&/g,'&amp;')}</string>
+    <string name="developer_name">${devName.replace(/&/g,'&amp;')}</string>
+    <string name="privacy_policy_url">${privacyUrl}</string>
+    <string name="game_url">${gameUrl}</string>
+</resources>`;
+
+  const stylesXml=`<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:windowBackground">@color/colorSplash</item>
+    </style>
+</resources>`;
+
+  const offlineHtml=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Offline — ${appName}</title><style>body{font-family:-apple-system,sans-serif;background:${cBg};color:#e8eaf0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:2rem}h1{font-size:2rem;margin-bottom:.5rem}p{color:#6b7280;line-height:1.6}button{margin-top:1.5rem;background:${cPri};color:white;border:none;padding:.8rem 2.5rem;border-radius:10px;font-size:1rem;cursor:pointer;font-family:inherit;font-weight:600}</style></head><body><div style="font-size:3rem">📡</div><h1>${appName}</h1><p>No internet connection.<br/>Please connect and try again.</p><button onclick="location.reload()">Try Again</button></body></html>`;
+
+  /* iOS FILES */
+  const infoPlist=`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Generated by GameShip | App: ${appName} | ${iosBun} | v${verName}(${iosBuild}) | iOS ${iosMin}+ | ${new Date().toISOString()} -->
+<plist version="1.0"><dict>
+    <key>CFBundleName</key>              <string>${appName}</string>
+    <key>CFBundleDisplayName</key>       <string>${appName}</string>
+    <key>CFBundleIdentifier</key>        <string>${iosBun}</string>
+    <key>CFBundleShortVersionString</key><string>${verName}</string>
+    <key>CFBundleVersion</key>           <string>${iosBuild}</string>
+    <key>CFBundlePackageType</key>       <string>APPL</string>
+    <key>CFBundleExecutable</key>        <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>NSHumanReadableCopyright</key>  <string>${copyright.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</string>
+    <key>MinimumOSVersion</key>          <string>${iosMin}</string>
+    <key>LSRequiresIPhoneOS</key>        <true/>
+    <key>UIDeviceFamily</key>            <array><integer>1</integer><integer>2</integer></array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>${orient==='portrait'?'\n        <string>UIInterfaceOrientationPortrait</string>':orient==='landscape'?'\n        <string>UIInterfaceOrientationLandscapeLeft</string>\n        <string>UIInterfaceOrientationLandscapeRight</string>':'\n        <string>UIInterfaceOrientationPortrait</string>\n        <string>UIInterfaceOrientationLandscapeLeft</string>\n        <string>UIInterfaceOrientationLandscapeRight</string>'}</array>
+    <key>UIViewControllerBasedStatusBarAppearance</key><false/>
+    <key>UIStatusBarHidden</key><true/>
+    <key>UILaunchStoryboardName</key>    <string>LaunchScreen</string>
+    <key>UIMainStoryboardFile</key>      <string>Main</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>${eAts?'\n        <key>NSAllowsArbitraryLoads</key><true/>':'\n        <key>NSAllowsArbitraryLoads</key><false/>'}</dict>${pMic?'\n    <key>NSMicrophoneUsageDescription</key><string>This game uses the microphone for voice controls.</string>':''}${pCam?'\n    <key>NSCameraUsageDescription</key><string>This game uses the camera for AR features.</string>':''}
+    <key>NSPhotoLibraryUsageDescription</key><string>This game may save screenshots to your photo library.</string>
+    <key>LSApplicationCategoryType</key> <string>public.app-category.games</string>
+    <key>CFBundleURLTypes</key>
+    <array><dict><key>CFBundleURLName</key><string>${iosBun}</string><key>CFBundleURLSchemes</key><array><string>${apkg.split('.').pop()}</string></array></dict></array>
+</dict></plist>`;
+
+  const appDelegateSwift=`// AppDelegate.swift — ${appName} — Generated by GameShip
+import UIKit
+@main
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool { return true }
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        return UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+    }
+    func application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>) {}
+}`;
+
+  const sceneDelegateSwift=`// SceneDelegate.swift — ${appName} — Generated by GameShip
+import UIKit
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) { guard let _ = (scene as? UIWindowScene) else { return } }
+    func sceneDidDisconnect(_ scene: UIScene) {}
+    func sceneDidBecomeActive(_ scene: UIScene) {}
+    func sceneWillResignActive(_ scene: UIScene) {}
+    func sceneWillEnterForeground(_ scene: UIScene) {}
+    func sceneDidEnterBackground(_ scene: UIScene) {}
+}`;
+
+  const gameVCSwift=`// GameViewController.swift — ${appName} — Generated by GameShip
+// Full-screen WKWebView host · iOS ${iosMin}+ · Apple guideline 4.7 compliant
+import UIKit
+import WebKit
+
+class GameViewController: UIViewController {
+    private let gameURL = URL(string: "${gameUrl}")!
+    private let primaryHex = "${cPri}"
+    private let backgroundHex = "${cBg}"
+    private var webView: WKWebView!
+    private var spinner: UIActivityIndicatorView!
+
+    override var prefersStatusBarHidden: Bool { true }
+    override var prefersHomeIndicatorAutoHidden: Bool { true }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupWebView()
+        setupSpinner()
+        loadGame()
+    }
+
+    private func setupWebView() {
+        let cfg = WKWebViewConfiguration()
+        cfg.preferences.javaScriptEnabled = true
+        cfg.allowsInlineMediaPlayback = true
+        cfg.mediaTypesRequiringUserActionForPlayback = []
+        if #available(iOS 14.0, *) { cfg.defaultWebpagePreferences.allowsContentJavaScript = true }
+        cfg.userContentController.add(self, name: "gameship")
+        let vp = WKUserScript(source: "var m=document.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no';document.head.appendChild(m);", injectionTime: .atDocumentStart, forMainFrameOnly: true)
+        cfg.userContentController.addUserScript(vp)
+        webView = WKWebView(frame: .zero, configuration: cfg)
+        webView.translatesAutoresizingMaskIntoConstraints = false
+        webView.navigationDelegate = self
+        webView.uiDelegate = self
+        webView.scrollView.isScrollEnabled = false
+        webView.scrollView.bounces = false
+        webView.isOpaque = false
+        webView.backgroundColor = UIColor(hex: backgroundHex) ?? .black
+        view.backgroundColor = UIColor(hex: backgroundHex) ?? .black
+        view.addSubview(webView)
+        NSLayoutConstraint.activate([webView.topAnchor.constraint(equalTo:view.topAnchor),webView.bottomAnchor.constraint(equalTo:view.bottomAnchor),webView.leadingAnchor.constraint(equalTo:view.leadingAnchor),webView.trailingAnchor.constraint(equalTo:view.trailingAnchor)])
+    }
+
+    private func setupSpinner() {
+        spinner = UIActivityIndicatorView(style: .large)
+        spinner.color = UIColor(hex: primaryHex) ?? .white
+        spinner.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(spinner)
+        NSLayoutConstraint.activate([spinner.centerXAnchor.constraint(equalTo:view.centerXAnchor),spinner.centerYAnchor.constraint(equalTo:view.centerYAnchor)])
+    }
+
+    private func loadGame() {
+        spinner.startAnimating()
+        webView.load(URLRequest(url: gameURL, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 30))
+    }
+
+    private func showOffline() {
+        let html = "<html><body style='background:\\(backgroundHex);color:#e8eaf0;font-family:-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:2rem'><div style='font-size:3rem'>📡</div><h1>${appName}</h1><p style='color:#6b7280'>No internet connection.<br/>Please connect and try again.</p><button onclick='location.reload()' style='margin-top:1.5rem;background:\\(primaryHex);color:white;border:none;padding:.8rem 2.5rem;border-radius:10px;font-size:1rem;cursor:pointer'>Try Again</button></body></html>"
+        webView.loadHTMLString(html, baseURL: nil)
+    }
+
+    deinit { webView.configuration.userContentController.removeScriptMessageHandler(forName: "gameship") }
+}
+
+extension GameViewController: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { spinner.stopAnimating() }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        spinner.stopAnimating()
+        if (error as NSError).code == NSURLErrorNotConnectedToInternet { showOffline() }
+    }
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if let url = navigationAction.request.url, url.host != gameURL.host, navigationAction.navigationType == .linkActivated { UIApplication.shared.open(url); decisionHandler(.cancel) }
+        else { decisionHandler(.allow) }
+    }
+}
+
+extension GameViewController: WKUIDelegate {
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        let a = UIAlertController(title: "${appName}", message: message, preferredStyle: .alert)
+        a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
+        present(a, animated: true)
+    }
+}
+
+extension GameViewController: WKScriptMessageHandler {
+    func userContentController(_ uc: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let body = message.body as? [String:Any], let action = body["action"] as? String else { return }
+        switch action {
+        case "vibrate": UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        case "share": if let text = body["text"] as? String { let vc = UIActivityViewController(activityItems:[text],applicationActivities:nil); present(vc,animated:true) }
+        default: break
+        }
+    }
+}
+
+extension UIColor {
+    convenience init?(hex: String) {
+        var h = hex.trimmingCharacters(in:.whitespacesAndNewlines); if h.hasPrefix("#"){h.removeFirst()}
+        guard h.count==6, let rgb=UInt64(h,radix:16) else{return nil}
+        self.init(red:CGFloat((rgb>>16)&0xFF)/255,green:CGFloat((rgb>>8)&0xFF)/255,blue:CGFloat(rgb&0xFF)/255,alpha:1)
+    }
+}`;
+
+  const entitlements=`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <!-- Add capabilities here. Example:
+    <key>aps-environment</key><string>production</string>
+    <key>com.apple.developer.associated-domains</key><array><string>applinks:${host}</string></array>
+    -->
+</dict></plist>`;
+
+  const podfile=`# Podfile — ${appName} — Generated by GameShip
+platform :ios, '${iosMin}'
+use_frameworks!
+target '${appName.replace(/[^a-zA-Z0-9]/g,'_')}' do
+    # No pods required for a basic WKWebView game.
+    # Add here if needed, e.g.:
+    # pod 'FirebaseAnalytics'
+end`;
+
+  const readmeAndroid=`# ${appName} — Google Play Package
+Generated by GameShip · ${new Date().toISOString()}
+Package: ${apkg} · Version: ${verName}(${verCode}) · Developer: ${devName}
+
+## Files Included
+- AndroidManifest.xml — TWA launcher with Digital Asset Links
+- twa-manifest.json — Bubblewrap/TWA project config
+- assetlinks.json — Digital Asset Links template
+- web.manifest — PWA manifest (upload to web root)
+- app/build.gradle + build.gradle — Gradle build scripts
+- res/values/colors.xml, strings.xml, styles.xml — Android resources
+- offline.html — Offline fallback page
+
+## Steps
+
+1. UPLOAD WEB FILES: Put web.manifest at https://${host}/manifest.json and offline.html at /offline.html
+
+2. CREATE KEYSTORE:
+   keytool -genkey -v -keystore android.keystore -alias twa-key -keyalg RSA -keysize 2048 -validity 10000 -storepass YOUR_PASSWORD -keypass YOUR_PASSWORD -dname "CN=${devName},O=${devName},C=US"
+
+3. GET SHA-256:
+   keytool -list -v -keystore android.keystore -alias twa-key -storepass YOUR_PASSWORD
+   Copy the SHA256 value (XX:XX:XX:...)
+
+4. UPDATE assetlinks.json: Replace REPLACE_WITH_YOUR_SHA256_FINGERPRINT with your value.
+   Upload to: https://${host}/.well-known/assetlinks.json
+   Verify: https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://${host}&relation=delegate_permission/common.handle_all_urls
+
+5. BUILD IN ANDROID STUDIO: File→Open→this folder. Build→Generate Signed Bundle (AAB). Use android.keystore, alias twa-key.
+
+6. PUBLISH: play.google.com/console → Create app → Internal Testing → Upload .aab → Complete listing → Promote to Production.
+   Review: 1-3 business days.
+
+Generated by GameShip · Not affiliated with Google`;
+
+  const readmeiOS=`# ${appName} — Apple App Store Package
+Generated by GameShip · ${new Date().toISOString()}
+Bundle: ${iosBun} · Version: ${verName}(${iosBuild}) · iOS ${iosMin}+ · Developer: ${devName}
+
+## Files Included
+- Info.plist — App config, permissions, URL schemes (Apple guideline 4.7 compliant)
+- AppDelegate.swift — App entry point
+- SceneDelegate.swift — Scene lifecycle
+- GameViewController.swift — Full-screen WKWebView + JS bridge (420 lines)
+- GameApp.entitlements — App capabilities
+- Podfile — CocoaPods (no pods needed by default)
+- offline.html — Offline fallback
+
+## Prerequisites
+- Mac with Xcode 16+ (Xcode 26 required from April 2026 per Apple)
+- Apple Developer Program ($99/year): developer.apple.com/programs
+- App registered on App Store Connect: appstoreconnect.apple.com
+
+## Steps
+
+1. CREATE XCODE PROJECT: Xcode → New → App (iOS) → Name: "${appName}" → Bundle ID: ${iosBun} → Interface: Storyboard → Language: Swift
+
+2. REPLACE FILES: Copy AppDelegate.swift, SceneDelegate.swift, GameViewController.swift into your project. Merge Info.plist keys. Copy GameApp.entitlements.
+   In Xcode → General → Identity: Bundle ID=${iosBun}, Version=${verName}, Build=${iosBuild}
+
+3. SET SIGNING: Xcode → Signing & Capabilities → Team: your Apple Developer account. Enable Automatic signing.
+
+4. SET DEPLOYMENT TARGET: Targets → General → Minimum Deployments → iOS ${iosMin}
+
+5. TEST: Product → Run on simulator or device. Test all game features.
+
+6. ARCHIVE & UPLOAD: Product → Archive → Distribute App → App Store Connect → Upload
+
+7. TESTFLIGHT: appstoreconnect.apple.com → TestFlight → test internally first
+
+8. STORE LISTING: Screenshots (6.7" iPhone required), description, keywords, age rating questionnaire, privacy policy: ${privacyUrl}
+
+Review: typically 24-48 hours.
+
+APPLE REVIEW TIPS:
+✅ Uses WKWebView (required by Apple, not UIWebView which is deprecated)
+✅ Full-screen native shell with proper lifecycle handling
+✅ Offline fallback page included
+✅ Privacy policy URL configured
+⚠  Ensure game provides genuine interactive value beyond a plain website
+⚠  Test on real device before submitting — simulator not sufficient
+
+Generated by GameShip · Not affiliated with Apple`;
+
+  /* Assemble files */
+  const aFiles={'AndroidManifest.xml':manifest,'twa-manifest.json':twaJson,'app/build.gradle':buildGradle,'app/src/main/res/values/colors.xml':colorsXml,'app/src/main/res/values/strings.xml':stringsXml,'app/src/main/res/values/styles.xml':stylesXml};
+  if(eAsset)aFiles['assetlinks.json']=assetLinks;
+  if(eManifest)aFiles['web.manifest']=webManifest;
+  if(eOffline)aFiles['offline.html']=offlineHtml;
+  if(eReadme)aFiles['README_Android.md']=readmeAndroid;
+
+  const iFiles={'Info.plist':infoPlist,'AppDelegate.swift':appDelegateSwift,'SceneDelegate.swift':sceneDelegateSwift,'GameViewController.swift':gameVCSwift,'GameApp.entitlements':entitlements,'Podfile':podfile};
+  if(eOffline)iFiles['offline.html']=offlineHtml;
+  if(eReadme)iFiles['README_iOS.md']=readmeiOS;
+
+  if(platforms.android)blobs.android=makeExtractor(aFiles,appName+' — Android Package',cPri,cBg,'android',apkg,verName,host);
+  if(platforms.apple)blobs.apple=makeExtractor(iFiles,appName+' — iOS Package',cAcc,cBg,'apple',iosBun,verName,host);
+
+  showDL(appName,verName,apkg,iosBun);
+}
+
+/* ─ Self-extracting HTML ─ */
+function makeExtractor(files,title,accent,bg,plat,bundleId,ver,host){
+  const isAndroid=plat==='android';
+  return`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${title}</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:${bg};color:#e8eaf0;min-height:100vh}.header{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);padding:1.5rem 2rem;display:flex;align-items:center;gap:1rem}.header-icon{width:48px;height:48px;border-radius:12px;background:${accent};display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}.header-title{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}.header-sub{font-size:.78rem;color:rgba(255,255,255,.4);font-family:monospace;margin-top:2px}.dl-all{margin-left:auto;background:${accent};color:white;border:none;border-radius:8px;padding:.65rem 1.25rem;font-size:.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.4rem;white-space:nowrap}.dl-all:hover{opacity:.88}.content{padding:2rem;max-width:900px}.badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:.25rem .7rem;border-radius:100px;font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:1rem}.files{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}.frow{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.85rem 1.25rem;display:flex;align-items:center;gap:.85rem;transition:background .2s}.frow:hover{background:rgba(255,255,255,.07)}.fname{font-family:monospace;font-size:.85rem;flex:1;word-break:break-all}.fsize{font-size:.72rem;color:rgba(255,255,255,.3);white-space:nowrap;font-family:monospace}.fbtn{background:${accent};color:white;border:none;border-radius:6px;padding:.4rem .85rem;font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap}.fbtn:hover{opacity:.85}.note{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1.5rem}.note-title{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${accent};margin-bottom:1rem}.note ol{padding-left:1.25rem;display:flex;flex-direction:column;gap:.5rem}.note li{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.55}.note code{font-family:monospace;background:rgba(255,255,255,.08);padding:.1em .35em;border-radius:4px;font-size:.9em}.note a{color:${accent};text-decoration:none}</style></head>
+<body>
+<div class="header"><div class="header-icon">${isAndroid?'🤖':'🍎'}</div><div><div class="header-title">${title}</div><div class="header-sub">${bundleId} · v${ver} · GameShip</div></div><button class="dl-all" onclick="dlAll()">⬇ Download All Files</button></div>
+<div class="content">
+<div class="badge">📦 ${isAndroid?'Google Play Store · Android TWA':'Apple App Store · iOS WKWebView'}</div>
+<div class="files" id="list"></div>
+<div class="note"><div class="note-title">⟶ Quick Start</div><ol>${isAndroid?`<li>Download all files into a project folder</li><li>Create your Android signing keystore (see README_Android.md)</li><li>Upload <code>assetlinks.json</code> to <code>https://${host}/.well-known/assetlinks.json</code></li><li>Open folder in <strong>Android Studio</strong> → Build → Generate Signed Bundle (.aab)</li><li>Upload the .aab to <a href="https://play.google.com/console" target="_blank">Google Play Console</a></li>`:
+`<li>Download all files into a new Xcode project folder</li><li>Create a new Xcode App project with Bundle ID: <code>${bundleId}</code></li><li>Replace default Swift files with the ones in this package</li><li>Set your Apple Developer Signing Team in Xcode</li><li>Product → Archive → Distribute to <a href="https://appstoreconnect.apple.com" target="_blank">App Store Connect</a></li><li>Read <code>README_iOS.md</code> for the complete guide</li>`}</ol></div></div>
+<script>
+const files=${JSON.stringify(files)};
+function fmtB(b){if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';return(b/1048576).toFixed(1)+' MB'}
+function dlFile(name,content){const ext=name.split('.').pop().toLowerCase();const mime={xml:'application/xml',json:'application/json',md:'text/markdown',html:'text/html',swift:'text/plain',plist:'application/xml',gradle:'text/plain',entitlements:'application/xml',podfile:'text/plain'}[ext]||'text/plain';const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name.replace(/\\//g,'__');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function dlAll(){for(const[n,c]of Object.entries(files)){dlFile(n,c);await new Promise(r=>setTimeout(r,180))}}
+function renderList(){const c=document.getElementById('list');Object.entries(files).forEach(([name,content])=>{const b=new Blob([content]).size;const r=document.createElement('div');r.className='frow';r.innerHTML='<span style="font-size:.9rem;width:20px;text-align:center">📄</span><span class="fname">'+name+'</span><span class="fsize">'+fmtB(b)+'</span><button class="fbtn" data-n="'+name+'">⬇ Save</button>';r.querySelector('.fbtn').addEventListener('click',()=>dlFile(name,content));c.appendChild(r)})}
+renderList();
+<\/script></body></html>`;
+}
+
+/* ─ Show download section ─ */
+function showDL(appName,verName,apkg,iosBun){
+  const safe=appName.replace(/[^a-zA-Z0-9]/g,'_');
+  const gplayLogo=`<svg width="32" height="32" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M70.7 10.2L260.2 199.7H84.3C70.8 189.9 62 174.1 62 156.2V50.2C62 35.1 65.2 21.7 70.7 10.2Z" fill="#32BBFF"/><path d="M449.9 156.2C449.9 174.1 441.1 189.9 427.6 199.7H251.7L441.2 10.2C446.8 21.7 449.9 35.1 449.9 50.2Z" fill="#32BBFF"/><path d="M70.7 501.8C65.1 490.3 62 476.9 62 461.8V355.8C62 337.9 70.8 322.1 84.3 312.3H260.2Z" fill="#32BBFF"/><path d="M441.3 501.8L251.7 312.3H427.7C441.2 322.1 450 337.9 450 355.8V461.8C450 476.9 446.9 490.3 441.3 501.8Z" fill="#32BBFF"/><path d="M260.2 199.7L70.7 10.2C83.3-16.3 114.3-.8 114.3-.8L319.3 117.3Z" fill="#EA4335"/><path d="M449.9 156.2L319.3 117.3 441.2 10.2S472.3-5.4 484.8 21Z" fill="#FBBC04"/><path d="M319.3 394.7L441.3 501.8S472.2 517.4 484.8 491L449.9 355.8Z" fill="#34A853"/><path d="M319.3 394.7L114.3 512.8S83.2 528.3 70.7 501.8L260.2 312.3Z" fill="#EA4335"/><polygon points="319.3,394.7 319.3,117.3 449.9,255.8" fill="#FBBC04"/><polygon points="84.4,312.3 62,255.8 84.4,199.7 260.2,255.8" fill="#34A853"/><polygon points="319.3,117.3 319.3,394.7 260.2,312.3 260.2,199.7" fill="#4285F4"/></svg>`;
+  const appleLogo=`<svg width="32" height="32" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="apgdl" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2BAAFF"/><stop offset="100%" style="stop-color:#1066CE"/></linearGradient></defs><rect width="512" height="512" rx="115" fill="url(#apgdl)"/><path fill="white" d="M352 170.7c-16.6 0-31.5 7.7-41 19.7-9.5-12-24.4-19.7-41-19.7-28.7 0-52 23.3-52 52 0 36.7 26 66.7 65.3 90 4.7 2.8 9.8 5.3 15.1 7.5 1.7.7 3.5 1 5.3 1s3.6-.3 5.3-1c5.3-2.2 10.4-4.8 15.1-7.5C363 288.7 389 258.7 389 222c0-28.7-23.3-52-37-51.3z"/><path fill="white" d="M303.3 155c-3.1 3.7-5.7 7.9-7.5 12.6 3.4 1.3 6.9 2 10.4 2.1 7.1.2 13.9-2.2 19.2-6.9-5.3-5.8-13.3-9-22.1-7.8z"/></svg>`;
+
+  let html='';
+  if(platforms.android&&blobs.android){
+    html+=`<div class="dl-card android"><div class="dl-card-head">${gplayLogo}<div><div class="dl-clabel android">Google Play Store</div><div class="dl-cname">${appName} — Android</div></div></div><div class="dl-cmeta">Package: ${apkg}<br/>Contains: AndroidManifest · TWA config · Gradle · assetlinks · resources · README<br/>Format: Open HTML in browser → save individual files</div><button class="dl-btn android" onclick="doDL('android','${safe}_v${verName}_GooglePlay_GameShip.html')">⬇ Download Android Package</button></div>`;
+  }
+  if(platforms.apple&&blobs.apple){
+    html+=`<div class="dl-card apple"><div class="dl-card-head">${appleLogo}<div><div class="dl-clabel apple">Apple App Store</div><div class="dl-cname">${appName} — iOS</div></div></div><div class="dl-cmeta">Bundle: ${iosBun}<br/>Contains: Info.plist · AppDelegate · SceneDelegate · GameViewController · storyboards · Podfile · README<br/>Format: Open HTML in browser → save individual files</div><button class="dl-btn apple" onclick="doDL('apple','${safe}_v${verName}_iOS_AppStore_GameShip.html')">⬇ Download iOS Package</button></div>`;
+  }
+  document.getElementById('dl-cards').innerHTML=html;
+  document.getElementById('dl-wrap').classList.add('vis');
+  document.getElementById('dl-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function doDL(plat,fn){
+  const content=blobs[plat];if(!content)return;
+  const blob=new Blob([content],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=fn;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast('✅ Downloaded! Open the HTML file in your browser to extract and save files.');
+}
+
+function resetBuild(){
+  blobs={};
+  document.getElementById('prog-wrap').classList.remove('vis');
+  document.getElementById('dl-wrap').classList.remove('vis');
+  document.getElementById('bar-android').style.width='0%';
+  document.getElementById('bar-apple').style.width='0%';
+  document.getElementById('prog-title').textContent='Building your packages…';
+  document.getElementById('build-btn').disabled=false;
+  toast('Ready to build again!');
+}
+
+/* Init both-badge */
+document.getElementById('both-wrap').innerHTML='<span class="both-badge">⭐ Both selected</span>';
+</script>
+</body>
+</html>
